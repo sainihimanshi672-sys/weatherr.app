@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Async Weather Tracker</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0b1c4d, #1e3c72);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+/* Containers */
+.left-container, .right-container {
+    display: inline-block;
+    vertical-align: top;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* Layout */
+.left-container {
+    width: 40%;
+    margin-left: 5%;
+}
+
+.right-container {
+    width: 40%;
+}
+
+/* Input */
+input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* Buttons */
+button[type="submit"] {
+    background-color: #ff7a45;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #ff5722;
+}
+
+button[type="button"] {
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Weather box */
+#weather-Data {
+    margin-top: 10px;
+    background: rgba(0, 0, 50, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* History */
+#searched-history {
+    margin: 10px 0;
+}
+
+/* Clear button */
+.clear-btn {
+    cursor: pointer;
+    margin-left: 5px;
+    display: none;
+}
+
+/* Weather card */
+#weather-Data div {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>  
+  
+    <h1>Async Weather Tracker</h1>  
+    <p class="subtitle">Search your city weather</p>  
+  
+    <div class="left-container">  
+  
+        <form action="">  
+            <label for="city" style="color:white;">Search City:</label><br><br>  
+            <input type="text" id="city">  
+            <span class="clear-btn" id="clearBtn">❌</span>  
+            <br>  
+            <button type="submit">Search</button>  
+        </form>  
+  
+        <h4>Search History:</h4>  
+        <div id="searched-history"></div>  
+  
+        <button type="button">Delhi</button>  
+        <button type="button">Mumbai</button>  
+    </div>  
+  
+    <div class="right-container">  
+        <h4>Weather Info</h4>  
+        <div id="weather-Data"></div>  
+    </div>  
+  
+    <script>  
+        const API_KEY = "1a761d3bb408836cd1af3641ce1604c9";  
+  
+        let form = document.querySelector("form");  
+        let cityInput = document.querySelector("#city");  
+        let weatherContainer = document.querySelector("#weather-Data");  
+        let clearBtn = document.querySelector("#clearBtn");  
+  
+        async function fetchWeather(city){  
+            let response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`);  
+            let data = await response.json();  
+  
+            let card = document.createElement('div');  
+  
+            card.innerHTML = `  
+                <h4>City: ${data.name}</h4>  
+                <h4>Temp: ${data.main.temp} °C</h4>  
+                <h4>Humidity: ${data.main.humidity}</h4>  
+                <h4>Wind: ${data.wind.speed}</h4>  
+            `;  
+  
+            weatherContainer.innerHTML = "";  
+            weatherContainer.append(card);  
+        }  
+  
+        form.addEventListener("submit", (event)=>{  
+            event.preventDefault();  
+            let city = cityInput.value;  
+            fetchWeather(city);  
+        });  
+  
+        cityInput.addEventListener("input", () => {  
+            clearBtn.style.display = cityInput.value ? "inline" : "none";  
+        });  
+  
+        clearBtn.addEventListener("click", () => {  
+            cityInput.value = "";  
+            clearBtn.style.display = "none";  
+        });  
+    </script>  
+  
+</body>
+</html>
